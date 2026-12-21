@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071a3d">
+  <meta name="description" content="Karim Elite Drive - Transport privé entre les régions du Sénégal. Réservez votre course en quelques clics.">
+  <title>Karim Elite Drive - Réservez votre course</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    :root {
+      --bleu: #071a3d;
+      --bleu-2: #0c2a63;
+      --bleu-3: #12388a;
+      --nuit: #050e22;
+      --or: #d4af37;
+      --or-clair: #f4dc88;
+      --texte: #dfe7f7;
+      --texte-doux: #9db0d6;
+    }
+
+    html { background: #071a3d; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 20px 14px 40px;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      color: white;
+      background: radial-gradient(circle at 50% 0%, var(--bleu-3) 0%, var(--bleu-2) 35%, var(--bleu) 75%);
+      background-color: #071a3d;
+    }
+
+    /* ===== Carte principale, style carte de visite ===== */
+    .carte {
+      position: relative;
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 30px 22px 44px;
+      background: linear-gradient(165deg, rgba(14,40,92,0.96), rgba(6,20,48,0.98));
+      border: 2px solid var(--or);
+      border-radius: 20px;
+      box-shadow: 0 0 0 7px rgba(212,175,55,0.10), 0 18px 45px rgba(0,0,0,0.55);
+    }
+
+    /* Cadre doré fin à l'intérieur */
+    .carte::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(212,175,55,0.40);
+      border-radius: 14px;
+      pointer-events: none;
+    }
+
+    /* Coins décoratifs */
+    .coin {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-color: var(--or-clair);
+      border-style: solid;
+      pointer-events: none;
+    }
+    .coin.hg { top: 14px;    left: 14px;  border-width: 3px 0 0 3px; }
+    .coin.hd { top: 14px;    right: 14px; border-width: 3px 3px 0 0; }
+    .coin.bg { bottom: 14px; left: 14px;  border-width: 0 0 3px 3px; }
+    .coin.bd { bottom: 14px; right: 14px; border-width: 0 3px 3px 0; }
+
+    /* ===== Médaillon : le logo entouré de décorations ===== */
+    .entete { text-align: center; position: relative; }
+
+    .medaillon {
+      position: relative;
+      width: 260px;
+      max-width: 100%;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+    }
+    .medaillon svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .medaillon img {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 64.6%;          /* 168 / 260 */
+      height: 64.6%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      display: block;
+    }
+
+    h1 {
+      margin: 4px 0 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 24px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, var(--or-clair), var(--or) 60%, #a8841f);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: var(--or);
+    }
+
+    .devise {
+      margin: 8px 0 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 15px;
+      color: var(--texte);
+    }
+
+    /* Double ligne dorée, comme sur la carte de visite */
+    .double-ligne {
+      margin: 22px 4px 4px;
+      height: 6px;
+      border-top: 2px solid var(--or);
+      border-bottom: 1px solid rgba(212,175,55,0.6);
+    }
+
+    /* ===== Formulaire ===== */
+    .titre-section {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 24px 0 2px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--or-clair);
+    }
+    .titre-section .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-size: 12px;
+      color: var(--bleu);
+      background: linear-gradient(135deg, var(--or-clair), var(--or));
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--texte-doux);
+    }
+
+    input, select {
+      width: 100%;
+      margin-top: 6px;
+      padding: 14px 13px;
+      font-size: 16px;
+      font-family: inherit;
+      color: white;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(212,175,55,0.45);
+      border-radius: 11px;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    input::placeholder { color: #6f84b0; }
+
+    /* Flèche dorée pour les listes */
+    select {
+      padding-right: 40px;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'><path d='M3 6l5 5 5-5' fill='none' stroke='%23d4af37' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+    }
+    select:invalid { color: #6f84b0; }
+    select option { color: #071a3d; background: white; }
+
+    input:focus, select:focus {
+      border-color: var(--or-clair);
+      box-shadow: 0 0 0 3px rgba(212,175,55,0.25);
+    }
+
+    /* ===== Bouton ===== */
+    button {
+      width: 100%;
+      margin-top: 30px;
+      padding: 17px;
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--bleu);
+      background: linear-gradient(135deg, var(--or-clair), var(--or) 55%, #b8932a);
+      border: none;
+      border-radius: 13px;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(212,175,55,0.35), inset 0 1px 0 rgba(255,255,255,0.5);
+      transition: transform .1s, box-shadow .1s;
+    }
+    button:active { transform: scale(0.98); box-shadow: 0 4px 12px rgba(212,175,55,0.3); }
+
+    /* ===== Bas de carte ===== */
+    .garanties {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 22px;
+      text-align: center;
+    }
+    .garanties div {
+      flex: 1;
+      font-size: 11px;
+      line-height: 1.35;
+      color: var(--texte-doux);
+    }
+    .garanties b {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 17px;
+      color: var(--or);
+    }
+
+    .rassurance {
+      margin: 18px 0 0;
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--texte-doux);
+    }
+
+    /* Bande du bas avec le numéro, comme sur la carte */
+    .pied {
+      margin-top: 22px;
+      padding: 14px 10px 12px;
+      text-align: center;
+      background: var(--nuit);
+      border-top: 2px solid var(--or);
+      border-bottom: 1px solid rgba(212,175,55,0.6);
+      border-radius: 6px;
+    }
+    .pied small {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--or);
+    }
+    .pied a {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: white;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="carte">
+    <span class="coin hg"></span><span class="coin hd"></span>
+    <span class="coin bg"></span><span class="coin bd"></span>
+
+    <div class="entete">
+
+      <!-- Le logo avec les décorations autour -->
+      <div class="medaillon">
+        <svg viewBox="0 0 260 260" aria-hidden="true">
+          <defs>
+            <radialGradient id="lueur" cx="50%" cy="50%" r="50%">
+              <stop offset="60%" stop-color="#ffffff" stop-opacity="0.10"/>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="orAnneau" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f4dc88"/>
+              <stop offset="50%" stop-color="#d4af37"/>
+              <stop offset="100%" stop-color="#a8841f"/>
+            </linearGradient>
+          </defs>
+          <circle cx="130" cy="130" r="130" fill="url(#lueur)"/>
+          <g id="rayons"></g>
+          <g id="graduations"></g>
+          <circle cx="130" cy="130" r="100" fill="none" stroke="#d4af37" stroke-opacity="0.7" stroke-width="1"/>
+          <circle cx="130" cy="130" r="94" fill="none" stroke="url(#orAnneau)" stroke-width="3.5"/>
+          <circle cx="130" cy="130" r="88" fill="#071a3d"/>
+        </svg>
+        <img src="logo.png" alt="Logo Karim Elite Drive">
+      </div>
+
+      <h1>Karim Elite Drive</h1>
+      <p class="devise">L'élégance et le respect pour tous</p>
+    </div>
+
+    <div class="double-ligne"></div>
+
+    <form id="formulaire" autocomplete="on">
+
+      <div class="titre-section"><span class="num">1</span>Vos informations</div>
+      <label for="nom">Votre nom
+        <input type="text" id="nom" name="name" placeholder="Ex : Votre nom complet" autocomplete="name" required>
+      </label>
+      <label for="telephone">Votre numéro de téléphone
+        <input type="tel" id="telephone" name="tel" inputmode="tel" placeholder="Ex : 77 000 00 00" autocomplete="tel" required>
+      </label>
+
+      <div class="titre-section"><span class="num">2</span>Départ</div>
+      <label for="regionDepart">Région de départ
+        <select id="regionDepart" required></select>
+      </label>
+      <label for="quartierDepart">Quartier de départ
+        <input type="text" id="quartierDepart" placeholder="Ex : Médina Fall" required>
+      </label>
+
+      <div class="titre-section"><span class="num">3</span>Destination</div>
+      <label for="regionDestination">Région de destination
+        <select id="regionDestination" required></select>
+      </label>
+      <label for="quartierDestination">Quartier de destination
+        <input type="text" id="quartierDestination" placeholder="Ex : Almadies" required>
+      </label>
+
+      <button type="submit">Valider ma course</button>
+    </form>
+
+    <div class="garanties">
+      <div><b>★</b>Chauffeur<br>professionnel</div>
+      <div><b>★</b>Confort<br>et sécurité</div>
+      <div><b>★</b>Réponse<br>rapide</div>
+    </div>
+
+    <p class="rassurance">Votre demande est envoyée directement à notre équipe.<br>Nous vous confirmons la course très vite.</p>
+
+    <div class="pied">
+      <small>Appel et WhatsApp</small>
+      <a href="tel:+221785221266">+221 78 522 12 66</a>
+    </div>
+  </div>
+
+  <script>
+    // ===== Décorations autour du logo =====
+    var SVG = "http://www.w3.org/2000/svg";
+
+    // Dessine une petite ligne à un certain angle autour du centre (130,130)
+    function tracerLigne(groupe, angle, r1, r2, couleur, epaisseur, opacite) {
+      var a = angle * Math.PI / 180;
+      var l = document.createElementNS(SVG, "line");
+      l.setAttribute("x1", 130 + r1 * Math.cos(a));
+      l.setAttribute("y1", 130 + r1 * Math.sin(a));
+      l.setAttribute("x2", 130 + r2 * Math.cos(a));
+      l.setAttribute("y2", 130 + r2 * Math.sin(a));
+      l.setAttribute("stroke", couleur);
+      l.setAttribute("stroke-width", epaisseur);
+      l.setAttribute("stroke-opacity", opacite);
+      groupe.appendChild(l);
+    }
+
+    // Fins rayons autour du médaillon (effet soleil)
+    var rayons = document.getElementById("rayons");
+    for (var i = 0; i < 120; i++) {
+      tracerLigne(rayons, i * 3, 102, 129, "#f4dc88", 0.6, 0.12);
+    }
+
+    // Petites graduations dorées (une plus longue toutes les 4)
+    var graduations = document.getElementById("graduations");
+    for (var j = 0; j < 96; j++) {
+      var longue = (j % 4 === 0);
+      tracerLigne(graduations, j * 3.75, 104, longue ? 117 : 110, "#d4af37", longue ? 1.5 : 1, 0.9);
+    }
+
+    // ===== Formulaire =====
+
+    // Numéro qui reçoit les commandes (221 = indicatif du Sénégal)
+    var NUMERO = "221785221266";
+
+    // Les 14 régions du Sénégal
+    var regions = [
+      "Dakar", "Thiès", "Diourbel", "Fatick", "Kaffrine", "Kaolack",
+      "Kédougou", "Kolda", "Louga", "Matam", "Saint-Louis",
+      "Sédhiou", "Tambacounda", "Ziguinchor"
+    ];
+
+    // Remplit une liste déroulante avec les régions
+    function remplirListe(idListe) {
+      var liste = document.getElementById(idListe);
+      liste.innerHTML = '<option value="" disabled selected>Choisir une région</option>';
+      regions.forEach(function (region) {
+        var option = document.createElement("option");
+        option.value = region;
+        option.textContent = region;
+        liste.appendChild(option);
+      });
+    }
+    remplirListe("regionDepart");
+    remplirListe("regionDestination");
+
+    // Quand le client clique sur "Valider ma course"
+    document.getElementById("formulaire").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      var nom = document.getElementById("nom").value.trim();
+      var telephone = document.getElementById("telephone").value.trim();
+      var regionDepart = document.getElementById("regionDepart").value;
+      var quartierDepart = document.getElementById("quartierDepart").value.trim();
+      var regionDestination = document.getElementById("regionDestination").value;
+      var quartierDestination = document.getElementById("quartierDestination").value.trim();
+
+      var message =
+        "🚕 *NOUVELLE COMMANDE - Karim Elite Drive*\n" +
+        "━━━━━━━━━━━━━━\n" +
+        "👤 *Client* : " + nom + "\n" +
+        "📞 *Téléphone* : " + telephone + "\n\n" +
+        "📍 *Départ* : " + regionDepart + " - " + quartierDepart + "\n" +
+        "🏁 *Destination* : " + regionDestination + " - " + quartierDestination + "\n" +
+        "━━━━━━━━━━━━━━";
+
+      window.location.href = "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(message);
+    });
+  </script>
+
+</body>
+</html>
